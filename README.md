@@ -1,14 +1,28 @@
 # gx200-flash
 
-Custom firmware for the **Ricoh GX200** (firmware 1.25). It adds:
+Custom firmware for the **Ricoh GX200** (firmware 1.25). It is related to the Caplio GX100 project,
+[gx100-flash](https://github.com/workfriend/gx100-flash): the same features, ported to the GX200.
 
-- **Ten film looks in Image Settings:** Velvia 50, Provia 100F, Ektar 100, Portra 400, Gold 200, Tri-X 400, HP5 Plus,
-  Hi-Contrast, Positive, Negative. Pick them from the shooting menu, the ADJ lever or the Fn button, like Ricoh's own.
-- **Five snap distances in Focus:** 1 m, 1.5 m, 2 m, 2.5 m, 5 m, in place of Snap. Multi AF, Spot AF, MF and infinity stay.
-- **Min. Shutter** in Setup: slowest shutter before Auto ISO rises (Auto, 1/30, 1/60, 1/125, 1/250).
-- **Optional noise-reduction mod:** with Noise Reduction set to Off, the JPEG keeps its colour grain.
+Version 1.0 adds three features and an optional mod. New labels are in English in every menu language.
 
-New labels are in English in every menu language.
+### Film looks
+
+Ricoh's **Image Settings** has ten more choices: Velvia 50, Provia 100F, Ektar 100, Portra 400, Gold 200, Tri-X 400,
+HP5 Plus, Hi-Contrast, Positive and Negative. Pick one from the shooting menu, the ADJ lever or the Fn button.
+
+### Snap focus distances
+
+**Focus** can snap to 1 m, 1.5 m, 2 m, 2.5 m or 5 m, in place of Snap. Infinity, Multi AF, Spot AF and MF are still there.
+
+### Minimum shutter speed
+
+**Min. Shutter**, in Setup, sets the slowest shutter speed used before Auto ISO goes up: Auto, 1/30, 1/60, 1/125 or 1/250.
+
+### Optional: noise reduction really off
+
+With Noise Reduction set to Off, the JPEG keeps its colour grain. See [the mod](#optional-the-noise-reduction-mod).
+
+## Status
 
 **What has run on a camera (one GX200):** this exact build. The snap distances were shot and recorded in the files, the
 chosen distance survived a power cycle, and the menus worked. The film looks were shot on the previous build, whose look
@@ -17,8 +31,7 @@ code is the same. Min. Shutter's row works, but its effect on exposure has **not
 
 ![](gx200/mockups/menu_walkthrough.gif)
 
-*English and Japanese menus side by side: pick a film look, a snap distance, then a minimum shutter speed. Painted by the
-camera's own code in an emulator.*
+*Pick a film look, a snap distance, then a minimum shutter speed. Painted by the camera's own code in an emulator.*
 
 ## The looks
 
@@ -60,28 +73,49 @@ The script checks its input and every file it writes against these SHA-256 value
 | `nr/claunch8` | noise-reduction mod | `31b5d5cfaadbe47fcbbf96dee0db21bbff60632de43650540122bf57110cc30a` |
 | `backup/claunch8` | adjust-data backup | `f9517948adee6fff8e974af3de889b3265866f6555fe126c8b850205e3b077cd` |
 
-## 3. Back up the adjust data
+## 3. Make sure the camera is on 1.25
+
+With the camera off, turn the mode dial to **SCENE**, hold **▲** and press **Playback** with no update file on the card.
+Look for `MAIN : V 1.25`.
+
+**If it shows an older version, update to 1.25 with Ricoh's own files first.** Format a card in the camera, copy **both**
+`out/stock/claunch3` and `out/stock/claunch8` to it, and follow [How to run an update](#how-to-run-an-update). Check the
+version again, then carry on below.
+
+## 4. Back up the adjust data
 
 The adjust data is this camera's own factory calibration and can't be downloaded again. Copy only
-`out/backup/claunch8` to a card formatted in the camera, run the update as in step 4, then copy `ADJROM.DAT` and
-`ADJRAM.DAT` (16384 bytes each) off the card. It writes nothing to the camera's flash. Details:
+`out/backup/claunch8` to a card formatted in the camera, [run the update](#how-to-run-an-update), then copy `ADJROM.DAT`
+and `ADJRAM.DAT` (16384 bytes each) off the card. It writes nothing to the camera's flash. Details:
 [gx200/RECOVERY.md](gx200/RECOVERY.md).
 
-## 4. Flash it
+## 5. Install the custom firmware
 
-1. Charge the battery fully. Check the camera runs firmware 1.25 (see [version screen](#version-screen)).
-2. Format an SD card **in the camera**.
-3. Copy **only** `out/cfw/claunch3` to the top level of the card. Eject it properly.
-4. Camera off, mode dial to **SCENE**. Hold **▲** on the four-way pad and press **Playback** for a few seconds. Choose
-   **Yes**, then press MENU/OK.
-5. Don't touch the camera or cut the power until it restarts.
-6. Turn the dial to a still mode. Live view should appear and the buttons should work.
+The card holds **one file**, at the top level (not in a folder):
+
+```
+claunch3      <- from out/cfw/
+```
+
+Do not add `claunch8`.
+
+1. Format the card **in the camera**. This also removes any files left from an earlier update.
+2. Copy `out/cfw/claunch3` to it and eject the card properly.
+3. Follow [How to run an update](#how-to-run-an-update).
+4. Turn the dial to a still mode. Live view should appear and the buttons should work.
+
+## How to run an update
+
+1. Charge the battery fully and put the card in.
+2. With the camera off, turn the mode dial to **SCENE**.
+3. Hold **▲** on the four-way pad and press **Playback** for a few seconds. Choose **Yes**, then press MENU/OK.
+4. Don't touch the camera or cut the power until it restarts.
 
 "[Incorrect rewriting file]" means the camera rejected the file.
 
 ## Optional: the noise-reduction mod
 
-`out/nr/claunch8` is Ricoh's adjust script with some values changed. Flash it the same way, **alone** on the card, then
+`out/nr/claunch8` is Ricoh's adjust script with some values changed. Copy it **alone** to the card, run the update, then
 set Noise Reduction to Off. It is separate from the custom firmware: either works without the other, and flashing
 `claunch3` leaves it in place. Running it writes Ricoh's factory adjust values, as Ricoh's own update does, so **back up
 first**. Camera-tested at ISO 100 to 1600: the colour blur is gone apart from a very small remainder.
@@ -91,15 +125,10 @@ first**. Camera-tested at ISO 100 to 1600: the colour blur is gone apart from a 
 1. Format a card in the camera (or as FAT on a computer).
 2. To remove the custom firmware, copy **only** `out/stock/claunch3` to it.
 3. To remove the noise-reduction mod, copy `out/stock/claunch8` (alone, or with `claunch3`).
-4. Camera off, dial to **SCENE**, hold **▲** and press **Playback**, then follow the screen.
+4. [Run the update](#how-to-run-an-update).
 
 **Limits:** the update runs from the camera's main program. A camera whose main program can't start might not accept a
 card update; the firmware has a backup program, but its ability to update from a card is untested.
-
-### Version screen
-
-Camera off, dial to **SCENE**, hold **▲** and press **Playback** with no update file on the card. `MAIN` shows the
-firmware version. The custom firmware shows the same number.
 
 ## Good to know
 
