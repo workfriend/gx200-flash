@@ -1,0 +1,19 @@
+# Ricoh firmware and derivatives: not redistributed (regenerate with tools/setup.sh + the build tools)
+*.zip
+*.exe
+firmware/
+work/
+gx200/cfw/build/*
+!gx200/cfw/build/SHA256SUMS
+gx200/mods/build/*
+!gx200/mods/build/SHA256SUMS
+# local binaries / caches
+tools/bin/
+__pycache__/
+*.pyc
+.DS_Store
+*.dng
+# per-camera calibration dumps and personal sample photos
+gx200/recovery/adj_dump_*/
+*.DAT
+out/
