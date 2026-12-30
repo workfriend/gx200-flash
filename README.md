@@ -24,9 +24,8 @@ With Noise Reduction set to Off, the JPEG keeps its colour grain. See [the mod](
 
 ## Status
 
-**What has run on a camera (one GX200):** this exact build. The snap distances were shot and recorded in the files, the
-chosen distance survived a power cycle, and the menus worked. The film looks were shot on the previous build, whose look
-code is the same. Min. Shutter's row works, but its effect on exposure has **not been measured** on a camera.
+**What has run on a camera (one GX200):** this exact build. Snap distances, Min. Shutter and the menus work, and the
+chosen distance survives a power cycle. The film looks were shot on the previous build, whose look code is the same.
 **Flashing is at your own risk.** Read [Back to stock](#back-to-stock) before you start.
 
 ![](gx200/mockups/menu_walkthrough.gif)

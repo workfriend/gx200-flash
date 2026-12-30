@@ -22,7 +22,7 @@ mask. An earlier build without the mask converted the power-off picture twice.
 
 ## Min. Shutter
 SETUP row 31 (USB Connection moves to 32), value in settings+0x800. The hook overrides the slowest-shutter pair
-adj+0x80 / 0x81 (Tv in 1/16 EV) after the stock copy routine 0x201941bc. Effect on exposure not measured on a camera.
+adj+0x80 / 0x81 (Tv in 1/16 EV) after the stock copy routine 0x201941bc. **Camera:** works (tested on one GX200).
 
 ## Snap distances
 The stock Focus code stays Snap (2) in settings+83; the distance is settings+0x803 (1..5, anything else = 2.5 m, the
