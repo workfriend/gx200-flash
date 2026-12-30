@@ -119,7 +119,7 @@ def setfocus_src():
 
 def menu_src(getdist):
     src = f'''
-    livefocus:                              ; r3 = position in the 9-entry list -> stock position 1..5; r10 = old focus code
+    livefocus:                              ; r3 = position in the 9-entry list -> stock position 1..5; r9 = old focus code
         cmpui r3,#4
         bc lf9
         cmpui r3,#{NF5}
@@ -133,7 +133,9 @@ def menu_src(getdist):
         pop lr
         addi r3,#-3
         beq r0,r3,lf2
-        ldi r10,#-1
+        ldi r0,#2
+        bne r9,r0,lf2                       ; not in SNAP before: stock decides
+        ldi r9,#-1                          ; SNAP -> SNAP at another distance: stock's "same focus mode -> skip" must not be taken
     lf2:
         li32 r1,#{SP:#x}
         ld r1,@r1

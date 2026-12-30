@@ -34,6 +34,11 @@ them; at wide angle the difference is subtle.
 **Action rows are chosen by number:** Right on shooting-menu row 12 (byte 0x204c474f) runs Restore Defaults whatever the
 row says (predicate 0x201fd5b0). A row added to a shooting menu must avoid it. This build adds none.
 
+Live scroll (fixed in 1.1): the update routine at 0x201f0088 keeps the old focus code in r9 and skips telling the camera
+task when the new one equals it (compare at 0x201f1034). 1.0 set r10 (a display flag) on a distance change; 1.1 sets r9,
+only when r9 == 2 (SNAP). `gx200_test_snap.py` `t_live_full` runs the whole routine: 48 failures on 1.0, none on 1.1.
+Camera: the picture changes while scrolling.
+
 ## Noise reduction
 `tools/gx200_nr.py` edits adjust values through `claunch8`; no code.
 - With menu NR = Off, stock still filters. Turning the listed filter strengths and the MCM stage off brought back most

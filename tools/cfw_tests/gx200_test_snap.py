@@ -124,6 +124,18 @@ def t_live(job):
     got = (C.rd(ram, OUT, '>I'), ram[DIST - R0]); want = (stock, v >> 4 if v >> 4 else start)
     return f'ADJ live scroll {"MF" if mf else "no-MF"} pos {pos} (start dist {start}): (case, dist) {got} want {want}', got == want
 
+def t_live_full(job):
+    """the whole live-update routine: is 'focus changed' sent to the camera task (0x201f1b68) or skipped (0x201f1bbc)?"""
+    c0, d0, pos, mf = job
+    done = lambda n: f'li32 r0,#{OUT}\nldi r1,#{n}\nst r1,@r0\npop lr\npop r12\npop r11\npop r10\npop r9\npop r8\njmp lr'
+    cd = [asm_at(0x201f1b68, done(1)), asm_at(0x201f1bbc, done(2)), ret(0x201db560, 0 if mf else 1), ret(0x201db4dc, 0)]
+    cd += [ret(f, 0) for f in (0x2020ad68, 0x2020e274, 0x2027c774)]
+    ram = call(0x201f0088, {0x2024a27c: struct.pack('>I', 7), 0x202e175d: bytes([pos]), FOC: bytes([c0]), DIST: bytes([d0])}, cd)
+    v = (S.FOCUS5 if mf else S.FOCUS4)[pos]; got = (ram[FOC - R0], ram[DIST - R0], C.rd(ram, OUT, '>I'))
+    same = (v & 15) == c0 and (c0 != 2 or v >> 4 == (d0 or S.DIST_DEFAULT))
+    want = (v & 15, v >> 4 if v >> 4 else d0, 2 if same else 1)
+    return f'live full {"MF" if mf else "no-MF"} focus {c0} dist {d0} -> pos {pos}: (focus, dist, 1 = told / 2 = skipped) {got} want {want}', got == want
+
 GETTER_FN = 0x20126d94
 def t_lens(job):
     site, mode, dist = job
@@ -202,6 +214,9 @@ def jobs():
         for pos in range(1, (S.NF5 if mf else S.NF4) + 1):
             J += [('t_setter', (pos, mf, s)) for s in (0, 2)]
             J += [('t_live', (pos, mf, s)) for s in (0, 2)]
+    for mf in (True, False):
+        starts = [(c, 0) for c in (0, 6, 3) + ((1,) if mf else ())] + [(2, d) for d in (0, 1, 2, 3, 4, 5)]
+        J += [('t_live_full', (c, d, p, mf)) for c, d in starts for p in range(1, (S.NF5 if mf else S.NF4) + 1)]
     for fn in LOADS:
         J += [('t_load', (fn, mt, sc, c, d)) for mt, sc in CTX for c, d in [(0, 0), (6, 0), (1, 0), (3, 0)] + [(2, d) for d in (0, 1, 2, 3, 4, 5, 6, 255)]]
     for fn in SAVES:

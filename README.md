@@ -3,7 +3,7 @@
 Custom firmware for the **Ricoh GX200** (firmware 1.25). It is related to the Caplio GX100 project,
 [gx100-flash](https://github.com/workfriend/gx100-flash): the same features, ported to the GX200.
 
-Version 1.0 adds three features and an optional mod. New labels are in English in every menu language.
+The custom firmware adds three features and an optional mod. New labels are in English in every menu language.
 
 ### Film looks
 
@@ -24,8 +24,13 @@ With Noise Reduction set to Off, the JPEG keeps its colour grain. See [the mod](
 
 ## Status
 
-**What has run on a camera (one GX200):** this exact build. Snap distances, Min. Shutter and the menus work, and the
-chosen distance survives a power cycle. The film looks were shot on the previous build, whose look code is the same.
+**Version 1.1** fixes a 1.0 bug: changing from one snap distance to another in the ADJ / Fn popup did not tell the
+camera task while you scrolled, so the lens did not follow until you confirmed. To update from 1.0, flash the 1.1
+`claunch3` the same way ([step 5](#5-install-the-custom-firmware)).
+
+**What has run on a camera (one GX200):** on this exact build, the snap distances work and the picture changes while
+scrolling between them. Min. Shutter, the menus and the distance surviving a power cycle were checked on 1.0; that code is
+unchanged. The film looks were shot on an earlier build, whose look code is the same.
 **Flashing is at your own risk.** Read [Back to stock](#back-to-stock) before you start.
 
 ![](gx200/mockups/menu_walkthrough.gif)
@@ -68,7 +73,7 @@ The script checks its input and every file it writes against these SHA-256 value
 |---|---|---|
 | `stock/claunch3` | Ricoh's firmware | `5e50798a3afd5e27ce3a311b36ddb4cd106ad7f2cc59bcbc2ff27acbbc3d5767` |
 | `stock/claunch8` | Ricoh's adjust script | `683c6a6fd40c40709978b895d3fafe11bb2f6ea30bc5e55569dd5eb4a8161ed6` |
-| `cfw/claunch3` | custom firmware | `dbb77c3d9f1af2625989f49f7eb94fb83effa594ed66d4450c08f7f45e06c53d` |
+| `cfw/claunch3` | custom firmware | `d47cc7ba36c896fe7139d12f2c23dfcaeacafc0db01196e5c2241c3e7a703416` |
 | `nr/claunch8` | noise-reduction mod | `31b5d5cfaadbe47fcbbf96dee0db21bbff60632de43650540122bf57110cc30a` |
 | `backup/claunch8` | adjust-data backup | `f9517948adee6fff8e974af3de889b3265866f6555fe126c8b850205e3b077cd` |
 

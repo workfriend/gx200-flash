@@ -20,7 +20,7 @@ The flash is split into blocks (ROM map printer 0x20055280; per-type ranges from
 - A `claunch3` (CFW or stock) has header type 02 = MAIN. The writer 0x200570d8 takes its block range from that type, so
   the update can only write **blocks 18–47**. The monitor, Backup Prog and adjust data are out of its reach. **[proven]**
 - The CFW `claunch3` header differs from stock only in four section sizes (3, 5, 9, 10, grown over empty padding) and the
-  checksum. The firmware's own checksum routine 0x2005289c (CFW 0x5866469e; stock 0x585330e7) and header check 0x200528c0
+  checksum. The firmware's own checksum routine 0x2005289c (CFW 0x58664d16; stock 0x585330e7) and header check 0x200528c0
   accept it, and reject damaged headers. The updater's size check, file scanner and writer were not run for the GX200. **[proven]**
 - A `claunch8` has header type 05 (`UPDATE_ADJC_TYPE`): it is a record script. Only its `UEE00` record commits adjust
   RAM to flash block 17 (0x2004be68 → 0x2004bb30 → 0x2005626c → ADJM op +28 = 0x20055aa0 erase+program). The record
