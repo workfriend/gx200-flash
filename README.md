@@ -152,3 +152,8 @@ card update; the firmware has a backup program, but its ability to update from a
 ## Credit
 
 Inspired by [Koma](https://github.com/overscanindustries/koma), custom firmware for the GR Digital. No Koma code is used.
+
+## License
+
+[MIT](LICENSE), for the code and documentation in this repo. Ricoh's firmware is not covered: it belongs to Ricoh, and so
+does the Ricoh code inside the patched files the script makes.

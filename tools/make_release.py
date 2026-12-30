@@ -40,6 +40,11 @@ def main(out):
     # a downloaded single file writes next to where it is run, and is run by its own name
     script = script.replace("default=str(HERE / 'out')", "default='out'")
     script = script.replace('python3 patch.py', 'python3 gx200_patch.py')
+    # the single file travels without the repo, so it carries the license text itself
+    notice = ''.join(f'# {line}'.rstrip() + '\n' for line in (ROOT / 'LICENSE').read_text().splitlines())
+    shebang, rest = script.split('\n', 1)
+    assert shebang.startswith('#!')
+    script = f'{shebang}\n{notice}{rest}'
     pathlib.Path(out).write_text(script)
     print('wrote', out)
 
