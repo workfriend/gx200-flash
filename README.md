@@ -119,10 +119,25 @@ Do not add `claunch8`.
 
 ## Optional: the noise-reduction mod
 
-`out/nr/claunch8` is Ricoh's adjust script with some values changed. Copy it **alone** to the card, run the update, then
-set Noise Reduction to Off. It is separate from the custom firmware: either works without the other, and flashing
-`claunch3` leaves it in place. Running it writes Ricoh's factory adjust values, as Ricoh's own update does, so **back up
-first**. Camera-tested at ISO 100 to 1600: the colour blur is gone apart from a very small remainder.
+Removes nearly all of the colour blur that remains with Noise Reduction set to Off (camera-tested at ISO 100 to 1600).
+You don't need the custom firmware for this. If you want both, install them one at a time, in either order.
+
+First do steps [1 to 4](#1-get-ricohs-firmware). **Don't skip the backup:** this mod overwrites the camera's adjust data.
+
+The card holds **one file**, at the top level:
+
+```
+claunch8      <- from out/nr/
+```
+
+Do not add `claunch3`.
+
+1. Format the card **in the camera**.
+2. Copy `out/nr/claunch8` to it and eject the card properly.
+3. Follow [How to run an update](#how-to-run-an-update).
+4. Set **Noise Reduction** to **Off**.
+
+To remove it, see [Back to stock](#back-to-stock).
 
 ## Back to stock
 
