@@ -24,6 +24,11 @@ mask. An earlier build without the mask converted the power-off picture twice.
 SETUP row 31 (USB Connection moves to 32), value in settings+0x800. The hook overrides the slowest-shutter pair
 adj+0x80 / 0x81 (Tv in 1/16 EV) after the stock copy routine 0x201941bc. **Camera:** works (tested on one GX200).
 
+1/250 (fixed in 1.2): the exposure program also caps Tv per aperture (table 0x201ce7da, 112 = 1/128 s at the three
+widest). 1.1 raised the gain for 1/250, then the last step 0x2019248c clamped Tv back to 112: up to 9/16 EV too bright
+(emulated). The three reads of the table (0x20193e38, 0x20192bdc, 0x20192f0c) now give max(cap, setting);
+`cfw_tests/gx200_test_shutter_cap.py` checks exposure equals stock over a brightness sweep. Camera: one 1/250 shot.
+
 ## Snap distances
 The stock Focus code stays Snap (2) in settings+83; the distance is settings+0x803 (1..5, anything else = 2.5 m, the
 camera's own adj+0x892). Five readers of adj+0x892 are hooked: 0x20094b00, 0x20094b14, 0x20096860, 0x200d2154,

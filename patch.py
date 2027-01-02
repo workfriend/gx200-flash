@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE / 'tools'))
 URL = 'https://www.ricoh-imaging.co.jp/english/r_dc/download/firmware/exe/gx200-125.zip'
 STOCK = {'claunch3': '5e50798a3afd5e27ce3a311b36ddb4cd106ad7f2cc59bcbc2ff27acbbc3d5767',
          'claunch8': '683c6a6fd40c40709978b895d3fafe11bb2f6ea30bc5e55569dd5eb4a8161ed6'}
-OUT_SHA = {'cfw/claunch3': 'd47cc7ba36c896fe7139d12f2c23dfcaeacafc0db01196e5c2241c3e7a703416',
+OUT_SHA = {'cfw/claunch3': '85e8d9f515fc4d78cf765cf03e78a9b0bde767432d78ddc04e5f9784d87c7003',
            'nr/claunch8': '31b5d5cfaadbe47fcbbf96dee0db21bbff60632de43650540122bf57110cc30a',
            'backup/claunch8': 'f9517948adee6fff8e974af3de889b3265866f6555fe126c8b850205e3b077cd'}
 

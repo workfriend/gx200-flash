@@ -26,6 +26,7 @@ import gx200_text as T
 import m32asm as M
 import gx200_looks as Lk
 import gx200_cfw_snap as S
+import cfw_shutter_cap as SC
 
 FREE = {'shoot': [(0x200c8bc4, 0x200c8c00), (0x200c8c10, 0x200c9000), (0x200f608c, 0x200f6400)],
         'near': [(0x2024a890, 0x2024ac00)],
@@ -83,6 +84,7 @@ HINTS = 0x202eee74
 HINT_SITES = ((0x20283268, 0x20283264, 0), (0x20283348, 0x20283344, 1), (0x202833f8, 0x202833f0, 1))   # or3, seth, reg
 STYLE_ROWS = (0x202e0dd0, 0x202e1080, 0x202e1150, 0x202e1280, 0x202e13b0, 0x202e14f0)
 STYLE_GETTER = 0x201d9c4c                      # stock: style in force (1 = Normal in the scene modes)
+CAP_HOOK, STEP_HOOKS = 0x20193e38, (0x20192bdc, 0x20192f0c)   # reads of the per-aperture shutter cap (cfw_shutter_cap.py)
 SET_MINSHUT = 0x800                            # settings-block byte (0..4); static use map tops out at 0x292 (NOTES)
 
 HOOKS = {}
@@ -143,6 +145,14 @@ def patches():
     assert site == bytes.fromhex('d0c0200980e0f684'), site.hex()       # seth r0,#0x2009 ; or3 r0,r0,#0xf684
     patch(0x20194354, bytes.fromhex(f'd0c0{hook_at >> 16:04x}80e0{hook_at & 0xffff:04x}'))
     HOOKS['lotv'] = (hook_at, code)
+    # --- 1/250 at the widest apertures: the program's shutter cap (1/128 s) follows the setting (cfw_shutter_cap.py)
+    cap_src = SC.src(0x2007f390, SET_MINSHUT, len(MINSHUT_OPTS), tvtab, 0x204b)
+    n = len(M.asm(cap_src, 0x20276000)[0]); cap_at = A.put(bytes(n))
+    code, LABELS['cap'] = M.asm(cap_src, cap_at); assert len(code) == n
+    A.items[-1] = (cap_at, code); HOOKS['cap'] = (cap_at, code)
+    for site, old, lb in [(CAP_HOOK, 'd0c0204b', 'capmax')] + [(a, SC.STEP_OLD, 'capstep') for a in STEP_HOOKS]:
+        assert rd(site, 4).hex() == old, (hex(site), rd(site, 4).hex())
+        patch(site, M.asm(f'bl {LABELS["cap"][lb]:#x}', site)[0])
     A.region = 'menu'
     # --- Setup menu sync. Both functions end in the word 'pop r8 -> jmp lr' (28ef1fce); it becomes 'bra stub',
     #     the stub does its work with r1-r3 only (r0 is the stock return value) and ends with the same pop r8/jmp lr.

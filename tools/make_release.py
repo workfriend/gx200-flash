@@ -6,7 +6,8 @@
 import pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODULES = ('claunch', 'm32asm', 'gx200_text', 'gx200_looks', 'gx200_cfw_snap', 'gx200_cfw', 'gx200_build_cfw', 'gx200_nr',
+MODULES = ('claunch', 'm32asm', 'gx200_text', 'gx200_looks', 'gx200_cfw_snap', 'cfw_shutter_cap',
+           'gx200_cfw', 'gx200_build_cfw', 'gx200_nr',
            'gx200_adjbackup')
 HOOK = "sys.path.insert(0, str(HERE / 'tools'))\n"
 
